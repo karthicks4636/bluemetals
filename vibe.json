@@ -1,0 +1,239 @@
+{
+  "name": "Sandify - Online M-Sand & P-Sand Ordering Platform",
+  "description": "A full-stack B2C platform like Swiggy for sand ordering. Customers order M-Sand or P-Sand from nearby suppliers, track deliveries, and pay online. Suppliers manage inventory and orders. Admin oversees the marketplace with analytics and AI tools.",
+  "stack": {
+    "frontend": {
+      "framework": "React",
+      "language": "TypeScript",
+      "bundler": "Vite",
+      "ui": ["TailwindCSS", "shadcn/ui"],
+      "state": ["React Query", "Zustand"],
+      "routing": "React Router v6",
+      "maps": "Mapbox GL JS",
+      "charts": "Recharts",
+      "payment": "Razorpay SDK",
+      "deployment": "Vercel"
+    },
+    "backend": {
+      "runtime": "Node.js",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "orm": "Prisma ORM",
+      "database": "PostgreSQL",
+      "extensions": ["PostGIS"],
+      "cache": "Redis",
+      "queue": "BullMQ",
+      "realtime": "Socket.IO",
+      "storage": "AWS S3",
+      "payment": "Razorpay",
+      "auth": "JWT (Access + Refresh Tokens)",
+      "logging": ["Winston", "Sentry"],
+      "testing": ["Jest", "Supertest"],
+      "deployment": "AWS ECS or Railway"
+    },
+    "devops": {
+      "containerization": "Docker",
+      "ci_cd": "GitHub Actions",
+      "monitoring": ["Prometheus", "Grafana"],
+      "cdn": "AWS CloudFront"
+    }
+  },
+  "modules": [
+    {
+      "name": "Auth",
+      "features": [
+        "User registration & login with JWT",
+        "Roles: customer, supplier, driver, admin",
+        "Profile management",
+        "Refresh token system"
+      ]
+    },
+    {
+      "name": "Products",
+      "features": [
+        "M-Sand and P-Sand listing",
+        "SKU, unit, description",
+        "Supplier-specific pricing and availability"
+      ]
+    },
+    {
+      "name": "Supplier",
+      "features": [
+        "Business registration & KYC",
+        "Inventory and price management",
+        "Accept or reject orders"
+      ]
+    },
+    {
+      "name": "Cart & Checkout",
+      "features": [
+        "Add to cart, update, remove",
+        "Online payment via Razorpay",
+        "Order creation with delivery address",
+        "Invoice generation (PDF)"
+      ]
+    },
+    {
+      "name": "Orders",
+      "features": [
+        "Track order status (placed → confirmed → delivered)",
+        "Assign nearest supplier/truck",
+        "Order history and receipts"
+      ]
+    },
+    {
+      "name": "Delivery",
+      "features": [
+        "Driver assignment",
+        "Live GPS tracking via Socket.IO",
+        "Proof of delivery uploads to S3"
+      ]
+    },
+    {
+      "name": "Admin",
+      "features": [
+        "Manage users, products, orders, payments",
+        "View supplier analytics",
+        "Price override & surge pricing controls"
+      ]
+    },
+    {
+      "name": "Notifications",
+      "features": [
+        "Email, SMS, and in-app notifications",
+        "Order and delivery updates"
+      ]
+    },
+    {
+      "name": "AI",
+      "features": [
+        "Price prediction based on demand and distance",
+        "Customer behavior analytics",
+        "AI chatbot for FAQs and order support"
+      ]
+    }
+  ],
+  "database": {
+    "type": "PostgreSQL",
+    "entities": [
+      "users",
+      "suppliers",
+      "products",
+      "supplier_products",
+      "carts",
+      "cart_items",
+      "orders",
+      "order_items",
+      "deliveries",
+      "drivers",
+      "trucks",
+      "payments",
+      "invoices",
+      "notifications",
+      "audit_logs"
+    ],
+    "relationships": [
+      "users 1:N orders",
+      "suppliers 1:N supplier_products",
+      "orders 1:N order_items",
+      "orders 1:1 deliveries",
+      "drivers 1:N deliveries",
+      "orders 1:1 payments"
+    ]
+  },
+  "frontend_structure": {
+    "src": {
+      "pages": [
+        "Home.tsx",
+        "ProductList.tsx",
+        "ProductDetail.tsx",
+        "Cart.tsx",
+        "Checkout.tsx",
+        "Orders/OrderList.tsx",
+        "Orders/OrderDetail.tsx",
+        "Admin/Dashboard.tsx"
+      ],
+      "components": [
+        "ProductCard.tsx",
+        "OrderTracker.tsx",
+        "MapView.tsx",
+        "Navbar.tsx",
+        "Footer.tsx"
+      ],
+      "hooks": ["useAuth.ts", "useCart.ts", "useOrders.ts"],
+      "services": ["api.ts", "socket.ts"],
+      "store": ["authStore.ts", "cartStore.ts"]
+    }
+  },
+  "backend_structure": {
+    "src": {
+      "modules": [
+        "auth",
+        "users",
+        "products",
+        "suppliers",
+        "carts",
+        "orders",
+        "deliveries",
+        "payments",
+        "admin",
+        "notifications",
+        "ai"
+      ],
+      "common": ["guards", "interceptors", "dto"],
+      "prisma": ["schema.prisma", "seed.ts"],
+      "config": ["env.config.ts", "jwt.config.ts"]
+    }
+  },
+  "mvp_features": [
+    "User registration/login",
+    "Product listing & search",
+    "Cart and checkout flow",
+    "Online payment integration",
+    "Order tracking with map",
+    "Digital invoices",
+    "Admin dashboard"
+  ],
+  "advanced_features": [
+    "Live GPS tracking for drivers",
+    "Dynamic pricing engine",
+    "AI chatbot",
+    "Supplier performance analytics",
+    "Push notifications"
+  ],
+  "enterprise_features": [
+    "Multi-region scaling with microservices",
+    "Advanced forecasting and surge pricing",
+    "Full RBAC & audit trail",
+    "Financial reconciliation and GST compliance",
+    "Data warehouse for BI dashboards"
+  ],
+  "deployment": {
+    "development": {
+      "stack": "Docker Compose",
+      "services": ["backend", "frontend", "postgres", "redis"]
+    },
+    "production": {
+      "platform": "AWS EKS or ECS",
+      "services": ["RDS Postgres", "Elasticache Redis", "S3", "CloudFront"],
+      "scaling": "Auto-scale backend pods, read replicas for DB"
+    }
+  },
+  "ai_instructions": {
+    "goals": [
+      "Generate full-stack TypeScript project scaffolding",
+      "Implement all MVP endpoints and React pages",
+      "Provide Prisma schema, seed data, and Docker setup",
+      "Implement JWT-based auth and sample APIs",
+      "Connect frontend with backend via REST",
+      "Generate README with setup instructions"
+    ],
+    "important_rules": [
+      "Use consistent TypeScript naming and modular design",
+      "Follow REST best practices",
+      "Ensure clean folder structure",
+      "Include .env.example with all variables",
+      "Implement at least one WebSocket event (order tracking)"
+    ]
+  }
+}

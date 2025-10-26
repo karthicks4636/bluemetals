@@ -1,0 +1,12 @@
+export declare class RegisterDto {
+    email: string;
+    phone: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    role?: string;
+}
+export declare class LoginDto {
+    email: string;
+    password: string;
+}
